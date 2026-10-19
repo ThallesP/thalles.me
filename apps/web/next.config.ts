@@ -35,6 +35,21 @@ const nextConfig: NextConfig = {
 			},
 		];
 	},
+	async headers() {
+		return [
+			{
+				source: "/:path((?!_next/|api/|relay/).*)",
+				missing: [{ type: "header", key: "rsc" }],
+				headers: [{ key: "Cloudflare-CDN-Cache-Control", value: "max-age=10" }],
+			},
+			{
+				source: "/:path((?!_next/|api/|relay/).*\\.(?:ico|jpg|png|svg|webp))",
+				headers: [
+					{ key: "Cloudflare-CDN-Cache-Control", value: "max-age=86400" },
+				],
+			},
+		];
+	},
 	images: {
 		remotePatterns: [
 			{ protocol: "https", hostname: "avatars.githubusercontent.com" },
