@@ -8,6 +8,16 @@ const nextConfig: NextConfig = {
 	reactCompiler: true,
 	cacheComponents: true,
 	partialPrefetching: true,
+	async redirects() {
+		return [
+			{
+				source: "/:path*",
+				has: [{ type: "host", value: "www.thalles.me" }],
+				destination: "https://thalles.me/:path*",
+				permanent: true,
+			},
+		];
+	},
 	images: {
 		remotePatterns: [
 			{ protocol: "https", hostname: "avatars.githubusercontent.com" },
