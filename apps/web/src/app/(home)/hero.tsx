@@ -16,6 +16,11 @@ const socialLinks = [
 		label: "LinkedIn",
 		iconSrc: "/home/linkedin.svg",
 	},
+	{
+		href: "https://discord.gg/pF5wfWZMSH",
+		label: "Discord",
+		iconSrc: "/home/discord.svg",
+	},
 ];
 
 export function Hero() {
