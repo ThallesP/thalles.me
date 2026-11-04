@@ -12,11 +12,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+	metadataBase: new URL("https://thalles.me"),
 	title: {
 		default: "Thalles Passos",
 		template: "%s · Thalles Passos",
 	},
 	description: "Founding Engineer at Notus Labs, from Brazil.",
+	twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

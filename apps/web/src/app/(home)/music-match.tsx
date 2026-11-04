@@ -3,6 +3,7 @@
 import { Button } from "@thalles-me/ui/components/button";
 import { Headphones, ListMusic, Lock, MessageCircle } from "lucide-react";
 import Image from "next/image";
+import posthog from "posthog-js";
 import { useState } from "react";
 import { z } from "zod";
 
@@ -79,6 +80,7 @@ export function MusicMatch({ fanAlbums }: MusicMatchProps) {
 		const { q } = formSchema.parse(
 			Object.fromEntries(new FormData(event.currentTarget)),
 		);
+		posthog.capture("music_match_requested");
 		setQuery(q);
 	}
 

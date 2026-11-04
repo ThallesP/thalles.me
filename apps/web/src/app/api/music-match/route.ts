@@ -1,5 +1,5 @@
+import { after } from "next/server";
 import { z } from "zod";
-
 import type {
 	MatchedArtist,
 	MatchSong,
@@ -11,6 +11,11 @@ import { getTopAlbums } from "@/http/get-top-albums";
 import { getTopArtists } from "@/http/get-top-artists";
 import { getTopTracks } from "@/http/get-top-tracks";
 import { LASTFM_USERNAME, LastFmUserNotFoundError } from "@/http/lastfm";
+import {
+	musicMatchLogger,
+	posthogLogProvider,
+	SeverityNumber,
+} from "@/instrumentation";
 import { compareTastes } from "@/lib/compare-tastes";
 import { getLastFmTasteProfile } from "@/lib/lastfm-taste-profile";
 import {
@@ -53,6 +58,11 @@ function toErrorResponse(error: unknown) {
 		return errorResponse("Paste a Spotify playlist or profile link.", 400);
 
 	console.error(error);
+	musicMatchLogger.emit({
+		body: "music_match_request_failed",
+		severityNumber: SeverityNumber.ERROR,
+		attributes: { endpoint: "/api/music-match" },
+	});
 	return errorResponse(
 		"Couldn't reach the music data. Try again in a bit.",
 		502,
@@ -60,12 +70,27 @@ function toErrorResponse(error: unknown) {
 }
 
 export async function GET(request: Request) {
+	after(async () => {
+		await posthogLogProvider.forceFlush();
+	});
+
 	const { searchParams } = new URL(request.url);
 	const parsedSearch = searchSchema.safeParse(Object.fromEntries(searchParams));
-	if (!parsedSearch.success)
+	if (!parsedSearch.success) {
+		musicMatchLogger.emit({
+			body: "music_match_request_rejected",
+			severityNumber: SeverityNumber.WARN,
+			attributes: { endpoint: "/api/music-match", reason: "invalid_query" },
+		});
 		return errorResponse("Type a Last.fm username or a Spotify link.", 400);
+	}
 
 	const query = parseMusicMatchQuery(parsedSearch.data.q);
+	musicMatchLogger.emit({
+		body: "music_match_request_started",
+		severityNumber: SeverityNumber.INFO,
+		attributes: { endpoint: "/api/music-match", profile_source: query.kind },
+	});
 
 	try {
 		const [visitor, myArtists, myTracks, myAlbums] = await Promise.all([
@@ -135,6 +160,16 @@ export async function GET(request: Request) {
 				comparedCount,
 			}),
 		};
+
+		musicMatchLogger.emit({
+			body: "music_match_request_completed",
+			severityNumber: SeverityNumber.INFO,
+			attributes: {
+				endpoint: "/api/music-match",
+				profile_source: query.kind,
+				shared_artist_count: sharedArtists.length,
+			},
+		});
 
 		return Response.json(match);
 	} catch (error) {

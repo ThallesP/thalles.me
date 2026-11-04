@@ -3,6 +3,7 @@
 import { buttonVariants } from "@thalles-me/ui/components/button";
 import { cn } from "@thalles-me/ui/lib/utils";
 import { Shuffle } from "lucide-react";
+import posthog from "posthog-js";
 import { useState } from "react";
 
 import type { MusicMatchVisitor } from "@/entities/music-match";
@@ -28,6 +29,10 @@ export function IcebreakerCard({ visitor, icebreakers }: IcebreakerCardProps) {
 
 	function showNext() {
 		setIndex((current) => (current + 1) % icebreakers.length);
+	}
+
+	function handleContactStart() {
+		posthog.capture("icebreaker_contact_started");
 	}
 
 	return (
@@ -58,6 +63,7 @@ export function IcebreakerCard({ visitor, icebreakers }: IcebreakerCardProps) {
 				)}
 				<a
 					href={getWriteMeUrl(visitor, icebreaker)}
+					onClick={handleContactStart}
 					className={buttonVariants({ variant: "tinted", size: "sm" })}
 				>
 					Write me
