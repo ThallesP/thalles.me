@@ -9,6 +9,7 @@ type WorkProjectBase = {
 export type PhoneWorkProject = WorkProjectBase & {
 	kind: "phone";
 	appIconSrc: string;
+	statusBarStyle: "dark" | "light";
 };
 
 export type BrowserWorkProject = WorkProjectBase & {
@@ -28,6 +29,7 @@ export const workProjects: WorkProject[] = [
 		domain: "chainless.finance",
 		screen: "chainless",
 		appIconSrc: "/projects/work/chainless-icon.jpg",
+		statusBarStyle: "dark",
 	},
 	{
 		kind: "browser",
