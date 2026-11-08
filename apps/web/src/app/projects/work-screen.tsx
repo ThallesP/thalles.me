@@ -48,6 +48,18 @@ const screens: Record<WorkProject["screen"], ScreenEntry> = {
 		designWidthPx: 1280,
 		surfaceClassName: "bg-[#00092a]",
 	},
+	"railway-changelog": {
+		kind: "browser",
+		Screen: dynamic(
+			() =>
+				import("./railway-changelog-screen").then(
+					(mod) => mod.RailwayChangelogScreen,
+				),
+			{ ssr: false },
+		),
+		designWidthPx: 1280,
+		surfaceClassName: "bg-[#13111c]",
+	},
 };
 
 export type WorkScreenProps = {
