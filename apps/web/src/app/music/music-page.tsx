@@ -27,32 +27,38 @@ export async function MusicPage() {
 				title="Music"
 				subtitle="Everything here comes from my Last.fm, live."
 			/>
-			<section className="mt-14">
-				<Suspense fallback={<div className="h-60 rounded-xl bg-card" />}>
-					<NowPlaying />
-				</Suspense>
-			</section>
-			<Section
-				title="Top artists this month"
-				action={
-					<a
-						href="https://www.last.fm/user/thallesp"
-						className="text-[15px] text-link"
-					>
-						Last.fm profile
-					</a>
+			<Suspense
+				fallback={
+					<section className="mt-14">
+						<div className="h-60 rounded-xl bg-card" />
+					</section>
 				}
 			>
-				<TopArtistsList artists={topArtists} albums={topAlbums} />
-			</Section>
-			<Section title="On repeat">
-				<OnRepeatShelf albums={topAlbums.slice(0, 5)} />
-			</Section>
-			<Section title="Recently played">
-				<Suspense>
-					<RecentlyPlayed />
-				</Suspense>
-			</Section>
+				<NowPlaying />
+			</Suspense>
+			{topArtists.length > 0 && (
+				<Section
+					title="Top artists this month"
+					action={
+						<a
+							href="https://www.last.fm/user/thallesp"
+							className="text-[15px] text-link"
+						>
+							Last.fm profile
+						</a>
+					}
+				>
+					<TopArtistsList artists={topArtists} albums={topAlbums} />
+				</Section>
+			)}
+			{topAlbums.length > 0 && (
+				<Section title="On repeat">
+					<OnRepeatShelf albums={topAlbums.slice(0, 5)} />
+				</Section>
+			)}
+			<Suspense>
+				<RecentlyPlayed />
+			</Suspense>
 			<section className="mt-14">
 				<MusicMatchCard />
 			</section>
@@ -64,11 +70,25 @@ export async function MusicPage() {
 async function NowPlaying() {
 	await connection();
 
-	return <LiveNowPlayingCard listening={await getRecentTracks()} />;
+	const listening = await getRecentTracks().catch(() => null);
+	if (listening === null) return null;
+
+	return (
+		<section className="mt-14">
+			<LiveNowPlayingCard listening={listening} />
+		</section>
+	);
 }
 
 async function RecentlyPlayed() {
 	await connection();
 
-	return <LiveRecentlyPlayedList listening={await getRecentTracks()} />;
+	const listening = await getRecentTracks().catch(() => null);
+	if (listening === null) return null;
+
+	return (
+		<Section title="Recently played">
+			<LiveRecentlyPlayedList listening={listening} />
+		</Section>
+	);
 }

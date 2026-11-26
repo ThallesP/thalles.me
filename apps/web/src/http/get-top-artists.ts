@@ -24,7 +24,6 @@ export async function getTopArtists({
 	limit,
 }: GetTopArtistsInput) {
 	"use cache";
-	cacheLife("hours");
 
 	const search = new URLSearchParams({
 		method: "user.gettopartists",
@@ -34,11 +33,15 @@ export async function getTopArtists({
 		period,
 		limit: String(limit),
 	});
-	const response = await fetch(`https://ws.audioscrobbler.com/2.0/?${search}`);
-	if (!response.ok)
-		throw new Error(
-			`Last.fm top artists request failed with ${response.status}`,
-		);
+	const response = await fetch(
+		`https://ws.audioscrobbler.com/2.0/?${search}`,
+	).catch(() => null);
+	if (!response?.ok) {
+		cacheLife("minutes");
+		return [];
+	}
+
+	cacheLife("hours");
 
 	const { topartists }: TopArtistsResponse = await response.json();
 

@@ -7,5 +7,8 @@ import { NowPlayingChip } from "./now-playing-chip";
 export async function LiveNowPlayingChip() {
 	await connection();
 
-	return <NowPlayingChip listening={await getRecentTracks()} />;
+	const listening = await getRecentTracks().catch(() => null);
+	if (listening === null) return null;
+
+	return <NowPlayingChip listening={listening} />;
 }

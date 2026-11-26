@@ -34,7 +34,12 @@ export async function Intro() {
 				home lab
 			</Link>{" "}
 			and listen to a lot of{" "}
-			<ShuffleArtist artists={topArtists.map(({ name }) => name)} />.
+			{topArtists.length > 0 ? (
+				<ShuffleArtist artists={topArtists.map(({ name }) => name)} />
+			) : (
+				"music"
+			)}
+			.
 		</p>
 	);
 }

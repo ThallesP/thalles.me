@@ -17,7 +17,6 @@ import Image from "next/image";
 const figtree = Figtree({
 	variable: "--font-figtree",
 	subsets: ["latin"],
-	weight: ["300", "600"],
 });
 
 const assetsPath = "/projects/work/rede-de-planejamento";
