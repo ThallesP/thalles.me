@@ -1,16 +1,19 @@
 import { cn } from "@thalles-me/ui/lib/utils";
 import {
-	BookOpen,
-	ChartNoAxesColumn,
+	BarChart3,
+	BookOpenText,
 	ChevronDown,
 	ChevronsUpDown,
 	Coins,
 	Moon,
 	Wallet,
-	WandSparkles,
+	Wand,
 } from "lucide-react";
+import Image from "next/image";
 
-const tabs = [
+const switchers = ["Thalles Organization", "ThallesPay"];
+
+const projectTabs = [
 	"Analytics",
 	"Wallets",
 	"Webhooks",
@@ -23,185 +26,166 @@ const ranges = ["7 days", "30 days", "90 days", "365 days"];
 
 const stats = [
 	{ title: "Total Swaps", value: "23,521", Icon: Wallet },
-	{
-		title: "Total Swap Volume",
-		value: "$10,382,019.68",
-		Icon: ChartNoAxesColumn,
-	},
+	{ title: "Total Swap Volume", value: "$10,382,019.68", Icon: BarChart3 },
 	{ title: "Total Collected Swap Fee", value: "$50,431.38", Icon: Coins },
 ];
 
 const chains = [
 	{ name: "Base", className: "bg-[#0052ff]" },
 	{ name: "Polygon", className: "bg-[#8247e5]" },
-	{ name: "Avalanche", className: "bg-[#e5413e]" },
+	{ name: "Avalanche", className: "bg-[#e84142]" },
 	{ name: "Arbitrum", className: "bg-[#28a0f0]" },
-	{ name: "Ethereum", className: "bg-[#6276e8]" },
+	{ name: "Ethereum", className: "bg-[#627eea]" },
 	{ name: "BNB Chain", className: "bg-[#f3ba2f]" },
 ];
 
 const days = [
 	{
 		label: "Nov 1, 2025",
-		swaps: [64, 1124, 524, 417, 182, 214],
-		volume: [25e3, 434e3, 202e3, 161e3, 70e3, 83e3],
+		swaps: [64, 1114, 514, 396, 193, 204],
+		volume: [25e3, 439e3, 202e3, 156e3, 80e3, 53e3],
+		fees: [118, 2143, 969, 766, 394, 246],
 	},
 	{
 		label: "Nov 2, 2025",
-		swaps: [64, 1348, 610, 449, 150, 246],
-		volume: [25e3, 527e3, 238e3, 175e3, 59e3, 96e3],
+		swaps: [54, 1339, 600, 429, 171, 225],
+		volume: [22e3, 538e3, 241e3, 133e3, 95e3, 64e3],
+		fees: [102, 2703, 1143, 629, 485, 310],
 	},
 	{
 		label: "Nov 3, 2025",
-		swaps: [64, 1198, 567, 449, 150, 225],
-		volume: [28e3, 528e3, 250e3, 198e3, 66e3, 99e3],
+		swaps: [54, 1189, 557, 429, 171, 204],
+		volume: [26e3, 564e3, 264e3, 148e3, 106e3, 74e3],
+		fees: [131, 2735, 1301, 694, 522, 373],
 	},
 	{
 		label: "Nov 4, 2025",
-		swaps: [64, 1241, 599, 471, 150, 225],
-		volume: [30e3, 573e3, 277e3, 218e3, 69e3, 104e3],
+		swaps: [54, 1232, 589, 461, 161, 225],
+		volume: [26e3, 603e3, 288e3, 159e3, 117e3, 85e3],
+		fees: [127, 3001, 1424, 739, 583, 417],
 	},
 	{
 		label: "Nov 5, 2025",
-		swaps: [64, 1177, 546, 428, 182, 235],
-		volume: [27e3, 505e3, 234e3, 184e3, 78e3, 101e3],
+		swaps: [54, 1168, 536, 407, 193, 225],
+		volume: [26e3, 557e3, 255e3, 143e3, 95e3, 74e3],
+		fees: [124, 2580, 1285, 693, 472, 373],
 	},
 	{
 		label: "Nov 6, 2025",
-		swaps: [64, 1241, 556, 428, 171, 246],
-		volume: [26e3, 514e3, 230e3, 177e3, 71e3, 102e3],
+		swaps: [64, 1232, 546, 418, 171, 236],
+		volume: [29e3, 550e3, 244e3, 138e3, 101e3, 80e3],
+		fees: [144, 2786, 1173, 691, 488, 406],
 	},
 	{
 		label: "Nov 7, 2025",
-		swaps: [64, 1156, 578, 439, 171, 193],
-		volume: [30e3, 533e3, 267e3, 203e3, 79e3, 89e3],
+		swaps: [64, 1146, 568, 418, 182, 171],
+		volume: [32e3, 578e3, 286e3, 154e3, 106e3, 80e3],
+		fees: [161, 2696, 1339, 727, 539, 386],
 	},
 	{
 		label: "Nov 8, 2025",
-		swaps: [64, 995, 482, 396, 139, 203],
-		volume: [37e3, 581e3, 281e3, 231e3, 81e3, 118e3],
+		swaps: [54, 986, 471, 375, 161, 182],
+		volume: [39e3, 709e3, 202e3, 164e3, 111e3, 80e3],
+		fees: [192, 3377, 982, 788, 531, 392],
 	},
 	{
 		label: "Nov 9, 2025",
-		swaps: [32, 706, 321, 268, 96, 107],
-		volume: [18e3, 397e3, 180e3, 151e3, 54e3, 60e3],
+		swaps: [0, 696, 321, 246, 107, 96],
+		volume: [0, 393e3, 181e3, 139e3, 60e3, 58e3],
+		fees: [0, 1987, 896, 705, 302, 296],
 	},
 ];
 
-const recentSwaps = [
-	{
-		wallet: "0x3f2a…9c1e",
-		chain: "Polygon",
-		from: "1,250.00 USDC",
-		to: "6,812.40 BRZ",
-		fee: "$6.25",
-		date: "Nov 9, 14:32",
-	},
-	{
-		wallet: "0x71b4…02ad",
-		chain: "Base",
-		from: "0.4200 ETH",
-		to: "1,398.11 USDC",
-		fee: "$7.01",
-		date: "Nov 9, 14:05",
-	},
-	{
-		wallet: "0x9d0c…e47f",
-		chain: "Avalanche",
-		from: "52.00 AVAX",
-		to: "1,904.36 USDC",
-		fee: "$9.52",
-		date: "Nov 9, 13:48",
-	},
-	{
-		wallet: "0x22e8…b3a0",
-		chain: "Arbitrum",
-		from: "800.00 USDT",
-		to: "799.42 USDC",
-		fee: "$4.00",
-		date: "Nov 9, 13:17",
-	},
-	{
-		wallet: "0xa615…7d9b",
-		chain: "Polygon",
-		from: "3,000.00 BRZ",
-		to: "548.90 USDC",
-		fee: "$2.74",
-		date: "Nov 9, 12:59",
-	},
-	{
-		wallet: "0x5b7e…41c2",
-		chain: "Ethereum",
-		from: "0.0150 WBTC",
-		to: "1,421.06 USDC",
-		fee: "$7.11",
-		date: "Nov 9, 12:30",
-	},
-	{
-		wallet: "0xc0d3…8e15",
-		chain: "BNB Chain",
-		from: "2.10 BNB",
-		to: "1,312.77 USDT",
-		fee: "$6.56",
-		date: "Nov 9, 11:54",
-	},
-];
+const card = "rounded-lg border border-[#27272a] bg-[#09090b] shadow-sm";
 
-const card = "rounded-lg border border-[#27272a]";
+const outlineButton =
+	"flex h-10 items-center rounded-md border border-[#27272a] bg-[#09090b] font-medium text-sm";
+
+const tabList =
+	"inline-flex h-10 items-center rounded-md bg-[#27272a] p-1 text-[#a1a1aa]";
+
+const tabTrigger =
+	"inline-flex items-center rounded-sm px-3 py-1.5 font-medium text-sm";
+
+const activeTab = "bg-[#09090b] text-[#fafafa] shadow-sm";
 
 type StackedBarChartProps = {
 	title: string;
-	description: string;
+	subtitle: string;
+	series: "swaps" | "volume" | "fees";
 	maxValue: number;
 	ticks: string[];
-	series: "swaps" | "volume";
 };
 
 function StackedBarChart({
 	title,
-	description,
+	subtitle,
+	series,
 	maxValue,
 	ticks,
-	series,
 }: StackedBarChartProps) {
+	const yAxisWidthPx = Math.ceil(ticks[0].length * 6.4) + 4;
+	const plotLeftPx = yAxisWidthPx + 5;
+	const plotWidthPx = 1169 - plotLeftPx;
+	const bandWidthPx = plotWidthPx / days.length;
+
 	return (
-		<section className={cn(card, "px-6 pt-6 pb-5")}>
-			<h2 className="font-semibold text-[18px]">{title}</h2>
-			<p className="mt-1.5 text-[#a1a1aa] text-sm">{description}</p>
-			<div className="relative mt-10 ml-24 flex h-[250px] items-end gap-6 px-3">
-				<div className="absolute inset-0 flex flex-col justify-between">
-					{ticks.map((tick) => (
-						<i key={tick} className="relative h-px bg-[#27272a]">
-							<span className="absolute right-full mr-3 -translate-y-1/2 text-[#a1a1aa] text-xs not-italic">
+		<section className="flex flex-col gap-4 border border-[#27272a] px-6 py-4">
+			<div className="flex flex-col gap-1">
+				<h3 className="font-semibold text-lg/[30px]">{title}</h3>
+				<p className="text-[#a1a1aa] text-sm">{subtitle}</p>
+			</div>
+			<div className="relative mt-4 h-[300px] text-xs">
+				<svg aria-hidden className="absolute inset-0 size-full fill-[#a1a1aa]">
+					{ticks.map((tick, index) => (
+						<g key={tick}>
+							<line
+								x1={plotLeftPx}
+								x2={plotLeftPx + plotWidthPx}
+								y1={5 + index * 65}
+								y2={5 + index * 65}
+								className="stroke-[#27272a]/50"
+							/>
+							<text
+								x={plotLeftPx - 8}
+								y={5 + index * 65}
+								dy="0.355em"
+								textAnchor="end"
+							>
 								{tick}
-							</span>
-						</i>
+							</text>
+						</g>
+					))}
+					{days.map((day, index) => (
+						<text
+							key={day.label}
+							x={plotLeftPx + bandWidthPx * (index + 0.5)}
+							y={273}
+							dy="0.71em"
+							textAnchor="middle"
+						>
+							{day.label}
+						</text>
+					))}
+				</svg>
+				<div
+					className="absolute top-[5px] flex h-[260px]"
+					style={{ left: plotLeftPx, width: plotWidthPx }}
+				>
+					{days.map((day) => (
+						<div key={day.label} className="flex-1">
+							<div className="mx-auto flex h-full w-4/5 flex-col-reverse">
+								{day[series].map((value, index) => (
+									<i
+										key={chains[index].name}
+										className={chains[index].className}
+										style={{ height: `${(value / maxValue) * 100}%` }}
+									/>
+								))}
+							</div>
+						</div>
 					))}
 				</div>
-				{days.map((day) => (
-					<div
-						key={day.label}
-						className="relative flex h-full flex-1 flex-col-reverse"
-					>
-						{day[series].map((value, index) => (
-							<i
-								key={chains[index].name}
-								className={cn(
-									"border-black/20 border-t",
-									chains[index].className,
-								)}
-								style={{ height: `${(value / maxValue) * 100}%` }}
-							/>
-						))}
-					</div>
-				))}
-			</div>
-			<div className="mt-2 ml-24 flex gap-6 px-3 text-[#a1a1aa] text-xs">
-				{days.map((day) => (
-					<span key={day.label} className="flex-1 text-center">
-						{day.label}
-					</span>
-				))}
 			</div>
 		</section>
 	);
@@ -209,157 +193,132 @@ function StackedBarChart({
 
 export function NotusDashboardScreen() {
 	return (
-		<div className="min-h-[900px] bg-[#0a0a0a] pb-12 text-[#fafafa] text-sm">
-			<header className="flex h-[62px] items-center border-[#27272a] border-b px-[52px]">
-				<span className="grid size-8 place-items-center rounded-full bg-[#ff4d2e]">
-					<i className="h-3.5 w-2.5 -skew-x-12 rounded-[2px] bg-white" />
-				</span>
-				<span className="mx-4 text-[#71717a]">/</span>
-				<span className="flex items-center gap-3 font-medium">
-					Thalles Organization
-					<ChevronsUpDown aria-hidden className="size-4 text-[#a1a1aa]" />
-				</span>
-				<span className="mx-4 text-[#71717a]">/</span>
-				<span className="flex w-[170px] items-center justify-between font-medium">
-					ThallesPay
-					<ChevronsUpDown aria-hidden className="size-4 text-[#a1a1aa]" />
-				</span>
-				<span className="ml-auto flex items-center gap-2.5">
-					<span className={cn(card, "grid size-9 place-items-center")}>
-						<Moon aria-hidden className="size-4" />
+		<div className="bg-[#09090b] font-[family-name:var(--font-inter)] text-[#fafafa] text-base subpixel-antialiased">
+			<header className="flex justify-between border-[#27272a] border-b px-7 py-2">
+				<div className="flex items-center">
+					<Image
+						src="/projects/work/notus-dashboard/notus-logo.svg"
+						alt=""
+						width={32}
+						height={32}
+					/>
+					<div className="ml-4 flex items-center gap-2">
+						{switchers.map((switcher) => (
+							<div key={switcher} className="flex items-center gap-2">
+								<span className="text-[#6a7282]">/</span>
+								<span className="flex h-10 w-[200px] items-center justify-between px-4 font-medium text-sm">
+									<span className="truncate">{switcher}</span>
+									<ChevronsUpDown
+										aria-hidden
+										className="ml-2 size-4 shrink-0 opacity-50"
+									/>
+								</span>
+							</div>
+						))}
+					</div>
+				</div>
+				<div className="flex items-center gap-2">
+					<span className={cn(outlineButton, "w-10 justify-center")}>
+						<Moon aria-hidden className="size-[1.2rem]" />
 					</span>
-					<span
-						className={cn(card, "flex h-9 items-center gap-2 px-4 font-medium")}
-					>
+					<span className={cn(outlineButton, "gap-2 px-4")}>
 						Documentation
-						<BookOpen aria-hidden className="size-4" />
+						<BookOpenText aria-hidden className="size-[1.2rem]" />
 					</span>
-					<span className="grid size-10 place-items-center rounded-full bg-[#2f6a1f] text-lg">
-						T
+					<span className="py-1">
+						<span className="grid size-10 place-items-center rounded-full bg-[#33691c] font-light text-[22px] text-white">
+							T
+						</span>
 					</span>
-				</span>
+				</div>
 			</header>
-			<nav className="border-[#27272a] border-b px-[52px] py-2">
-				<span className="inline-flex rounded-md bg-[#27272a] p-1">
-					{tabs.map((tab, index) => (
+			<nav className="border-[#27272a] border-b px-7 py-2">
+				<div className={tabList}>
+					{projectTabs.map((tab, index) => (
 						<span
 							key={tab}
-							className={cn(
-								"rounded-[5px] px-3 py-1.5 font-medium",
-								index === 0 ? "bg-[#0a0a0a]" : "text-[#a1a1aa]",
-							)}
+							className={cn(tabTrigger, index === 0 && activeTab)}
 						>
 							{tab}
 						</span>
 					))}
-				</span>
+				</div>
 			</nav>
-			<main className="px-[52px] pt-9">
-				<h1 className="font-semibold text-[25px]">Project Analytics</h1>
-				<p className="mt-1 text-[#a1a1aa]">View transaction and wallet data</p>
-				<div className="mt-7 flex items-center gap-2">
-					<span
-						className={cn(
-							card,
-							"flex h-[38px] w-[230px] items-center justify-between px-3",
-						)}
-					>
-						Transactions
-						<ChevronDown aria-hidden className="size-4 text-[#a1a1aa]" />
-					</span>
-					<span className="ml-auto inline-flex rounded-md bg-[#27272a] p-1">
-						{ranges.map((range, index) => (
-							<span
-								key={range}
-								className={cn(
-									"rounded-[5px] px-3 py-1",
-									index === 0 ? "bg-[#0a0a0a] font-medium" : "text-[#a1a1aa]",
-								)}
-							>
-								{range}
-							</span>
-						))}
-					</span>
-					<span
-						className={cn(
-							card,
-							"flex h-[38px] items-center gap-2 px-4 font-medium text-xs",
-						)}
-					>
-						<WandSparkles aria-hidden className="size-4" />
-						AI assistant
-					</span>
+			<main className="flex flex-col gap-6 px-7 pt-8 pb-10">
+				<div>
+					<h3 className="font-semibold text-2xl/8">Project Analytics</h3>
+					<sub className="text-[#a1a1aa] text-sm/5">
+						View transaction and wallet data
+					</sub>
 				</div>
-				<div className="mt-2 grid grid-cols-3 gap-4">
-					{stats.map(({ title, value, Icon }) => (
-						<div key={title} className={cn(card, "px-6 py-6")}>
-							<span className="flex items-center gap-2.5 font-semibold text-[#d4d4d8] text-base">
-								<Icon aria-hidden className="size-5" />
-								{title}
+				<div className="flex flex-col">
+					<div className="flex items-center justify-between">
+						<span className="flex h-10 w-[240px] items-center justify-between rounded-md border border-[#27272a] px-3 py-2 text-sm">
+							Transactions
+							<ChevronDown aria-hidden className="size-4 opacity-50" />
+						</span>
+						<div className="flex items-center gap-2">
+							<div className="py-2">
+								<div className={tabList}>
+									{ranges.map((range, index) => (
+										<span
+											key={range}
+											className={cn(tabTrigger, index === 0 && activeTab)}
+										>
+											{range}
+										</span>
+									))}
+								</div>
+							</div>
+							<span className={cn(outlineButton, "px-4")}>
+								<Wand aria-hidden className="mr-2 size-4" />
+								<span className="text-xs">AI assistant</span>
 							</span>
-							<p className="mt-4 font-bold text-[26px]">{value}</p>
 						</div>
-					))}
-				</div>
-				<div className="mt-4 flex flex-col gap-4">
-					<StackedBarChart
-						title="Swaps"
-						description="Amount of swaps made over a period of time"
-						maxValue={3000}
-						ticks={["3,000.00", "2,250.00", "1,500.00", "750.00", "0.00"]}
-						series="swaps"
-					/>
-					<StackedBarChart
-						title="Swaps Volume"
-						description="Volume of swaps made over a period of time"
-						maxValue={1_400_000}
-						ticks={[
-							"1,400,000.00",
-							"1,050,000.00",
-							"700,000.00",
-							"350,000.00",
-							"0.00",
-						]}
-						series="volume"
-					/>
-					<section className={card}>
-						<div className="px-6 pt-6 pb-4">
-							<h2 className="font-semibold text-[18px]">Recent swaps</h2>
-							<p className="mt-1.5 text-[#a1a1aa]">
-								Latest swaps made by wallets in this project
-							</p>
+					</div>
+					<div className="grid gap-4">
+						<div className="grid grid-cols-3 gap-4">
+							{stats.map(({ title, value, Icon }) => (
+								<div
+									key={title}
+									className={cn(card, "flex flex-col gap-4 px-6 py-4")}
+								>
+									<div className="flex gap-2 text-[#a1a1aa]">
+										<Icon aria-hidden />
+										<p className="font-semibold">{title}</p>
+									</div>
+									<h3 className="truncate font-bold text-2xl/9">{value}</h3>
+								</div>
+							))}
 						</div>
-						<table className="w-full text-left">
-							<thead className="text-[#a1a1aa]">
-								<tr className="border-[#27272a] border-y">
-									{["Wallet", "Chain", "From", "To", "Fee", "Date"].map(
-										(column) => (
-											<th key={column} className="px-6 py-3 font-medium">
-												{column}
-											</th>
-										),
-									)}
-								</tr>
-							</thead>
-							<tbody>
-								{recentSwaps.map(({ wallet, chain, from, to, fee, date }) => (
-									<tr
-										key={wallet}
-										className="border-[#27272a] border-b last:border-b-0"
-									>
-										<td className="px-6 py-3.5 font-mono text-[#d4d4d8] text-[13px]">
-											{wallet}
-										</td>
-										<td className="px-6 py-3.5">{chain}</td>
-										<td className="px-6 py-3.5">{from}</td>
-										<td className="px-6 py-3.5">{to}</td>
-										<td className="px-6 py-3.5">{fee}</td>
-										<td className="px-6 py-3.5 text-[#a1a1aa]">{date}</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
-					</section>
+						<StackedBarChart
+							title="Swaps"
+							subtitle="Amount of swaps made over a period of time"
+							series="swaps"
+							maxValue={3000}
+							ticks={["3,000.00", "2,250.00", "1,500.00", "750.00", "0.00"]}
+						/>
+						<StackedBarChart
+							title="Swaps Volume"
+							subtitle="Volume of swaps made over a period of time"
+							series="volume"
+							maxValue={1_400_000}
+							ticks={[
+								"1,400,000.00",
+								"1,050,000.00",
+								"700,000.00",
+								"350,000.00",
+								"0.00",
+							]}
+						/>
+						<StackedBarChart
+							title="Collected Swap Fees"
+							subtitle="Fees volume collected over a period of time"
+							series="fees"
+							maxValue={8000}
+							ticks={["8,000.00", "6,000.00", "4,000.00", "2,000.00", "0.00"]}
+						/>
+					</div>
 				</div>
 			</main>
 		</div>

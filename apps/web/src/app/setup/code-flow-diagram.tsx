@@ -10,7 +10,7 @@ import {
 	formatTerabytes,
 	formatUptime,
 } from "./home-lab-format";
-import type { HomeLabStatus } from "./home-lab-status";
+import { getHomeLabStatus, type HomeLabStatus } from "./home-lab-status";
 
 const devVmBadge: Record<
 	HomeLabStatus,
@@ -23,15 +23,11 @@ const devVmBadge: Record<
 
 export type CodeFlowDiagramProps = {
 	snapshot: HomeLabSnapshot | null;
-	status: HomeLabStatus;
 	nowMs: number;
 };
 
-export function CodeFlowDiagram({
-	snapshot,
-	status,
-	nowMs,
-}: CodeFlowDiagramProps) {
+export function CodeFlowDiagram({ snapshot, nowMs }: CodeFlowDiagramProps) {
+	const status = getHomeLabStatus(snapshot, nowMs);
 	const isDevVmDown = status === "online" && snapshot?.isDevVmOnline === false;
 	const badge = devVmBadge[isDevVmDown ? "offline" : status];
 
@@ -107,13 +103,26 @@ export function CodeFlowDiagram({
 				</StatGrid>
 			)}
 			<div className="mt-3.5 text-[13px] text-muted-foreground">
-				{status === "waiting" && "Waiting for the home lab to check in."}
-				{status === "offline" &&
-					snapshot !== null &&
-					`The home lab is offline. Last seen ${formatTimeAgo(nowMs - snapshot.receivedAtMs)}.`}
+				{getStatusLine(snapshot, status, nowMs)}
 			</div>
 		</GroupedList>
 	);
+}
+
+function getStatusLine(
+	snapshot: HomeLabSnapshot | null,
+	status: HomeLabStatus,
+	nowMs: number,
+) {
+	if (snapshot === null) return "Waiting for the home lab to check in.";
+	if (status === "offline")
+		return `The home lab is offline. Last seen ${formatTimeAgo(nowMs - snapshot.receivedAtMs)}.`;
+
+	const { runningContainerCount } = snapshot;
+	const containersLabel =
+		runningContainerCount === 1 ? "container" : "containers";
+
+	return `${runningContainerCount} Docker ${containersLabel} running.`;
 }
 
 type NodeIconProps = {

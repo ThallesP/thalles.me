@@ -1,250 +1,347 @@
 import { cn } from "@thalles-me/ui/lib/utils";
-import {
-	ArrowDown,
-	ArrowDownUp,
-	ArrowUpRight,
-	Bell,
-	ChartNoAxesColumn,
-	ChevronRight,
-	CreditCard,
-	Diamond,
-	Eye,
-	House,
-	Info,
-	Mail,
-	TrendingUp,
-	Wallet,
-} from "lucide-react";
+import { IBM_Plex_Sans } from "next/font/google";
+import Image from "next/image";
+
+const ibmPlexSans = IBM_Plex_Sans({
+	weight: ["400", "700"],
+	subsets: ["latin"],
+});
+
+const assets = "/projects/work/chainless";
 
 const balances = [
 	{
-		currency: "Real (BRZ)",
-		symbol: "R$",
-		amount: "R$ 3200,10",
-		badgeClassName: "bg-[#0e8a4f] text-[#f9d34a]",
+		name: "Dólar (USDC)",
+		logoSrc: `${assets}/dolar-usdc.svg`,
+		amount: "$412,50",
 	},
 	{
-		currency: "Dólar (USDC)",
-		symbol: "$",
-		amount: "$200,00",
-		badgeClassName: "bg-[#1f6bff] text-white",
-	},
-	{
-		currency: "Bitcoin (BTC)",
-		symbol: "₿",
-		amount: "0,0042 BTC",
-		badgeClassName: "bg-[#f7931a] text-white",
+		name: "Real (BRZ)",
+		logoSrc: `${assets}/real-brz.svg`,
+		amount: "R$3.200,10",
 	},
 ];
 
 const actions = [
-	{ label: "Pix", Icon: Diamond },
-	{ label: "Receber", Icon: ArrowDown },
-	{ label: "Enviar", Icon: ArrowUpRight },
-	{ label: "Converter", Icon: ArrowDownUp },
-	{ label: "Investir", Icon: TrendingUp },
+	{ label: "Pix", iconSrc: `${assets}/pix.svg`, iconClassName: "" },
+	{ label: "Receber", iconSrc: `${assets}/arrow-down.svg`, iconClassName: "" },
+	{
+		label: "Enviar",
+		iconSrc: `${assets}/arrow-down.svg`,
+		iconClassName: "rotate-[225deg]",
+	},
+	{
+		label: "Converter",
+		iconSrc: `${assets}/exchange.svg`,
+		iconClassName: "rotate-90",
+	},
+	{
+		label: "Pools",
+		iconSrc: `${assets}/liquidity-pool.svg`,
+		iconClassName: "",
+	},
+];
+
+const marketSorts = [
+	{ label: "Market Cap", isActive: true },
+	{ label: "Melhor desempenho (24h)", isActive: false },
+	{ label: "Pior desempenho (24h)", isActive: false },
 ];
 
 const markets = [
 	{
 		name: "Bitcoin",
-		ticker: "BTC",
-		price: "R$ 352.418,20",
-		change: "+2,41%",
+		symbol: "BTC",
+		logoSrc: `${assets}/bitcoin.webp`,
+		price: "R$438.929,00",
+		change: "+2,79%",
 		isUp: true,
-		coinClassName: "bg-[#f7931a]",
 	},
 	{
 		name: "Ethereum",
-		ticker: "ETH",
-		price: "R$ 13.204,55",
-		change: "+1,12%",
+		symbol: "ETH",
+		logoSrc: `${assets}/ethereum.webp`,
+		price: "R$13.239,75",
+		change: "+5,36%",
 		isUp: true,
-		coinClassName: "bg-[#627eea]",
 	},
 	{
-		name: "Avalanche",
-		ticker: "AVAX",
-		price: "R$ 143,77",
-		change: "+4,05%",
-		isUp: true,
-		coinClassName: "bg-[#e84142]",
-	},
-	{
-		name: "Solana",
-		ticker: "SOL",
-		price: "R$ 812,30",
-		change: "-0,84%",
+		name: "Tether",
+		symbol: "USDT",
+		logoSrc: `${assets}/tether.webp`,
+		price: "R$5,46",
+		change: "-0,50%",
 		isUp: false,
-		coinClassName: "bg-[#9945ff]",
 	},
 	{
-		name: "Chainlink",
-		ticker: "LINK",
-		price: "R$ 78,12",
-		change: "-1,30%",
-		isUp: false,
-		coinClassName: "bg-[#2a5ada]",
-	},
-	{
-		name: "Aave",
-		ticker: "AAVE",
-		price: "R$ 1.402,90",
-		change: "+0,57%",
+		name: "BNB",
+		symbol: "BNB",
+		logoSrc: `${assets}/bnb.webp`,
+		price: "R$3.924,97",
+		change: "+2,09%",
 		isUp: true,
-		coinClassName: "bg-[#b6509e]",
+	},
+	{
+		name: "XRP",
+		symbol: "XRP",
+		logoSrc: `${assets}/ripple.webp`,
+		price: "R$7,14",
+		change: "+1,63%",
+		isUp: true,
 	},
 ];
 
 const tabs = [
-	{ label: "Início", Icon: House, isActive: true },
-	{ label: "Portfólio", Icon: Wallet, isActive: false },
-	{ label: "Investir", Icon: ChartNoAxesColumn, isActive: false },
-	{ label: "Cartão", Icon: CreditCard, isActive: false },
+	{ label: "Início", iconSrc: `${assets}/tab-home.png`, isActive: true },
+	{
+		label: "Portfólio",
+		iconSrc: `${assets}/tab-portfolio.png`,
+		isActive: false,
+	},
+	{ label: "Explorar", iconSrc: `${assets}/tab-explore.png`, isActive: false },
+	{ label: "Pools", iconSrc: `${assets}/tab-pools.png`, isActive: false },
 ];
 
 const noScrollbar = "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
 export function ChainlessScreen() {
 	return (
-		<div className="relative bg-[#fcc934] text-white">
-			<header className="px-[22px] pt-3 pb-12 text-black">
-				<div className="flex items-center gap-2.5">
-					<span className="grid size-[38px] place-items-center rounded-full bg-[#2f3438] font-semibold text-[#fcc934] text-base">
-						U
+		<div
+			className={cn(
+				"relative flex h-full flex-col bg-[#ffcc33] text-white",
+				ibmPlexSans.className,
+			)}
+		>
+			<header className="flex items-center gap-3 px-4 pt-[75px] pb-4">
+				<Image
+					src={`${assets}/avatar.svg`}
+					alt=""
+					width={40}
+					height={40}
+					className="mr-auto size-10"
+				/>
+				<Image src={`${assets}/eye.svg`} alt="" width={32} height={32} />
+				<span className="grid size-8 place-items-center">
+					<span className="grid size-6 place-items-center rounded-full border-[#070808] border-[1.5px] font-bold text-[#070808] text-[9.23px]">
+						R$
 					</span>
-					<span className="flex-1 font-bold text-[20px]">Olá Usuário</span>
-					<Eye aria-hidden className="size-6" strokeWidth={1.75} />
-					<Bell aria-hidden className="ml-3 size-6" strokeWidth={1.75} />
-				</div>
-				<p className="mt-8 font-semibold text-[15px]">Meu patrimônio</p>
-				<p className="mt-1 font-bold text-[37px] leading-tight tracking-[-0.01em]">
-					R$ 5.124,00
-				</p>
+				</span>
+				<Image
+					src={`${assets}/help-circle.svg`}
+					alt=""
+					width={32}
+					height={32}
+				/>
 			</header>
-			<div className="-mt-6 rounded-tl-[20px] bg-[#0b0b0c] pb-6">
-				<h2 className="px-[22px] pt-6 font-bold text-[19px]">
-					Saldo para investir
-				</h2>
-				<div
-					className={cn(
-						"mt-4 flex snap-x snap-mandatory scroll-px-[22px] gap-5 overflow-x-auto px-[22px]",
-						noScrollbar,
-					)}
-				>
-					{balances.map(({ currency, symbol, amount, badgeClassName }) => (
-						<div
-							key={currency}
-							className="flex h-[131px] w-[258px] shrink-0 snap-start flex-col justify-between rounded-[5px] bg-[#1f2023] p-5"
-						>
-							<span className="flex items-center gap-2.5 text-[#c7c8cc] text-[16px]">
-								<span
-									className={cn(
-										"grid size-6 place-items-center rounded-full font-bold text-[10px]",
-										badgeClassName,
-									)}
-								>
-									{symbol}
-								</span>
-								<span className="flex-1">{currency}</span>
-								<Info aria-hidden className="size-[18px] text-[#8e8f94]" />
-							</span>
-							<span className="font-bold text-[26px]">{amount}</span>
+			<div
+				className={cn(
+					"min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none",
+					noScrollbar,
+				)}
+			>
+				<div className="flex min-h-full flex-col gap-4">
+					<div className="mx-4 flex flex-col gap-4 text-[#070808]">
+						<p className="font-bold text-[18px] leading-[22px]">Olá, Mariana</p>
+						<div className="flex items-center justify-between">
+							<div className="flex flex-col gap-1">
+								<p className="font-bold text-[14px] leading-[16.8px]">
+									Meu patrimônio
+								</p>
+								<p className="font-bold text-[32px] leading-[38.4px]">
+									R$12.384,27
+								</p>
+								<p className="flex items-center gap-[5px] text-[14px] leading-[18px]">
+									<span className="text-[#008557]">R$184,32</span>
+									<span className="text-[#008557]">(+1,51%)</span>
+									<span className="font-bold text-black">|</span>
+									<span className="font-bold text-black">24h</span>
+								</p>
+							</div>
+							<Image
+								src={`${assets}/chevron-right-dark.svg`}
+								alt=""
+								width={24}
+								height={25}
+							/>
 						</div>
-					))}
-				</div>
-				<div
-					className={cn(
-						"mt-7 flex gap-6 overflow-x-auto px-[22px]",
-						noScrollbar,
-					)}
-				>
-					{actions.map(({ label, Icon }) => (
-						<button
-							key={label}
-							type="button"
-							className="flex w-[78px] shrink-0 flex-col items-center gap-2.5 text-[#e4e4e7] text-[15px]"
-						>
-							<span className="grid size-[78px] place-items-center rounded-full bg-[#232427]">
-								<Icon aria-hidden className="size-7" strokeWidth={1.5} />
-							</span>
-							{label}
-						</button>
-					))}
-				</div>
-				<hr className="mt-7 border-[#2a2b2e]" />
-				<div className="mt-10 px-[22px]">
-					<div className="flex h-[104px] overflow-hidden rounded-[5px] bg-[#1f2023]">
-						<span className="grid w-[68px] shrink-0 place-items-center bg-linear-to-b from-[#fff4cc] to-[#fcc934] text-black">
-							<Mail aria-hidden className="size-7" strokeWidth={1.75} />
-						</span>
-						<span className="flex flex-1 flex-col justify-center gap-1 px-3.5">
-							<span className="font-bold text-[18px]">Convide seus amigos</span>
-							<span className="text-[#b4b5b9] text-[15px] leading-snug">
-								Ofereça uma chave de acesso especial para seus convidados.
-							</span>
-						</span>
-						<ChevronRight
-							aria-hidden
-							className="mr-2 size-5 self-center text-[#fcc934]"
-						/>
 					</div>
-					<div className="mt-3.5 flex justify-center gap-2">
-						<i className="size-2 rounded-full bg-[#fcc934]" />
-						<i className="size-2 rounded-full bg-[#3a3b3f]" />
-					</div>
-				</div>
-				<hr className="mt-6 border-[#2a2b2e]" />
-				<div className="mt-8 flex items-baseline justify-between px-[22px]">
-					<h2 className="font-bold text-[20px]">Dados do mercado</h2>
-					<span className="text-[#fcc934] text-[15px]">Ver tudo</span>
-				</div>
-				<ul className="mt-3 px-[22px]">
-					{markets.map(
-						({ name, ticker, price, change, isUp, coinClassName }) => (
-							<li
-								key={ticker}
-								className="flex items-center gap-3 border-[#1f2023] border-b py-3.5 last:border-b-0"
-							>
-								<span
+					<div className="flex flex-1 flex-col gap-8 rounded-t-2xl bg-[#070808] pt-6 pb-[161px]">
+						<section className="flex flex-col gap-4">
+							<h2 className="px-4 font-bold text-[18px] leading-[21.6px]">
+								Saldo para investir
+							</h2>
+							<div className="flex flex-col gap-6">
+								<div
+									className={cn("flex gap-4 overflow-x-auto px-4", noScrollbar)}
+								>
+									{balances.map(({ name, logoSrc, amount }) => (
+										<div
+											key={name}
+											className="flex h-[104px] w-[200px] shrink-0 flex-col justify-between rounded bg-[#1f2224] px-4 pt-2 pb-4"
+										>
+											<span className="flex items-center justify-between gap-2">
+												<span className="flex items-center gap-2 text-[#c1c4c6] text-[14px] leading-[18px]">
+													<Image src={logoSrc} alt="" width={20} height={20} />
+													{name}
+												</span>
+												<span className="relative left-[11px] grid size-10 place-items-center">
+													<Image
+														src={`${assets}/info-circle.svg`}
+														alt=""
+														width={20}
+														height={20}
+													/>
+												</span>
+											</span>
+											<span className="font-bold text-[24px] leading-[28.8px]">
+												{amount}
+											</span>
+										</div>
+									))}
+								</div>
+								<div
 									className={cn(
-										"grid size-10 place-items-center rounded-full font-bold text-[13px]",
-										coinClassName,
+										"flex min-w-full justify-between gap-4 overflow-x-auto px-4",
+										noScrollbar,
 									)}
 								>
-									{ticker.slice(0, 1)}
+									{actions.map(({ label, iconSrc, iconClassName }) => (
+										<button
+											key={label}
+											type="button"
+											className="flex min-w-16 max-w-[85px] shrink-0 flex-col items-center gap-2 text-[14px] leading-[18px]"
+										>
+											<span className="grid size-16 place-items-center rounded-full bg-[#1f2224]">
+												<Image
+													src={iconSrc}
+													alt=""
+													width={32}
+													height={32}
+													className={iconClassName}
+												/>
+											</span>
+											{label}
+										</button>
+									))}
+								</div>
+							</div>
+						</section>
+						<hr className="h-px border-0 bg-[#2f3133]" />
+						<div className="flex h-[114px] flex-col gap-2">
+							<div className="flex-1 px-4">
+								<div className="flex h-full items-center rounded bg-[#1f2224] pr-3">
+									<Image
+										src={`${assets}/invite-banner.webp`}
+										alt=""
+										width={65}
+										height={98}
+										className="h-full w-[65px] rounded-l"
+									/>
+									<span className="flex flex-1 flex-col gap-1 px-4">
+										<span className="font-bold text-[16px] leading-6">
+											Convide seus amigos
+										</span>
+										<span className="text-[#c1c4c6] text-[14px] leading-[21px]">
+											Ganhe 30% das taxas de cada swap que eles fizerem.
+										</span>
+									</span>
+									<Image
+										src={`${assets}/chevron-right-brand.svg`}
+										alt=""
+										width={32}
+										height={32}
+									/>
+								</div>
+							</div>
+							<div className="flex justify-center gap-2">
+								<i className="size-2 rounded-full bg-[#ffcc33]" />
+								<i className="size-2 rounded-full bg-[#2f3133]" />
+								<i className="size-2 rounded-full bg-[#2f3133]" />
+							</div>
+						</div>
+						<hr className="h-px border-0 bg-[#2f3133]" />
+						<section className="mx-4 flex flex-col gap-4">
+							<div className="flex items-center justify-between gap-4">
+								<h2 className="font-bold text-[18px] leading-[21.6px]">
+									Dados do mercado
+								</h2>
+								<span className="text-[#ffcc33] text-[14px] leading-[18px]">
+									Ver todas
 								</span>
-								<span className="flex flex-1 flex-col">
-									<span className="font-semibold text-[16px]">{name}</span>
-									<span className="text-[#8e8f94] text-[14px]">{ticker}</span>
-								</span>
-								<span className="flex flex-col items-end">
-									<span className="font-semibold text-[16px]">{price}</span>
-									<span
+							</div>
+							<div className={cn("flex gap-2 overflow-x-auto", noScrollbar)}>
+								{marketSorts.map(({ label, isActive }) => (
+									<button
+										key={label}
+										type="button"
 										className={cn(
-											"text-[14px]",
-											isUp ? "text-[#3fbf7f]" : "text-[#ef5350]",
+											"shrink-0 rounded bg-[#2f3133] px-4 py-2 text-[14px] leading-[18px]",
+											isActive && "text-[#ffcc33]",
 										)}
 									>
-										{change}
-									</span>
-								</span>
-							</li>
-						),
-					)}
-				</ul>
+										{label}
+									</button>
+								))}
+							</div>
+							<ul className="flex flex-col gap-0.5">
+								{markets.map(
+									({ name, symbol, logoSrc, price, change, isUp }) => (
+										<li
+											key={symbol}
+											className="flex items-center justify-between bg-[#1f2224] p-4 first:rounded-t last:rounded-b"
+										>
+											<span className="flex gap-3">
+												<Image
+													src={logoSrc}
+													alt=""
+													width={40}
+													height={40}
+													className="size-10 rounded-full bg-white"
+												/>
+												<span className="flex flex-col gap-2">
+													<span className="font-bold text-[14px] leading-[18px]">
+														{name}
+													</span>
+													<span className="text-[#c1c4c6] text-[12px] leading-4">
+														{symbol}
+													</span>
+												</span>
+											</span>
+											<span className="flex flex-col items-end gap-2">
+												<span className="font-bold text-[14px] leading-[18px]">
+													{price}
+												</span>
+												<span className="flex gap-1 text-[12px] leading-4">
+													<span
+														className={cn(
+															"font-bold",
+															isUp ? "text-[#51c285]" : "text-[#ff9175]",
+														)}
+													>
+														{change}
+													</span>
+													<span className="text-[#c1c4c6]">24h</span>
+												</span>
+											</span>
+										</li>
+									),
+								)}
+							</ul>
+						</section>
+					</div>
+				</div>
 			</div>
-			<nav className="sticky bottom-0 flex border-[#2a2b2e] border-t bg-[#0b0b0c] pt-2.5 pb-7">
-				{tabs.map(({ label, Icon, isActive }) => (
+			<nav className="absolute inset-x-0 bottom-0 flex gap-1 border-[#2f3133] border-t bg-black/70 px-4 pt-2 pb-[42px] backdrop-blur-xl">
+				{tabs.map(({ label, iconSrc, isActive }) => (
 					<button
 						key={label}
 						type="button"
 						className={cn(
-							"flex flex-1 flex-col items-center gap-1 text-[13px]",
-							isActive ? "font-semibold text-[#fcc934]" : "text-[#c7c8cc]",
+							"flex flex-1 flex-col items-center gap-1 py-2 text-[12px] leading-[15.6px]",
+							isActive ? "font-bold text-[#ffcc33]" : "text-[#c1c4c6]",
 						)}
 					>
-						<Icon aria-hidden className="size-6" strokeWidth={1.5} />
+						<Image src={iconSrc} alt="" width={24} height={24} />
 						{label}
 					</button>
 				))}

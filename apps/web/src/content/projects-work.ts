@@ -3,12 +3,17 @@ type WorkProjectBase = {
 	description: string;
 	url: string;
 	domain: string;
-	screen: "chainless" | "notus-dashboard" | "rede-de-planejamento";
+	screen:
+		| "chainless"
+		| "notus-dashboard"
+		| "rede-de-planejamento"
+		| "railway-changelog";
 };
 
 export type PhoneWorkProject = WorkProjectBase & {
 	kind: "phone";
 	appIconSrc: string;
+	statusBarStyle: "dark" | "light";
 };
 
 export type BrowserWorkProject = WorkProjectBase & {
@@ -28,6 +33,7 @@ export const workProjects: WorkProject[] = [
 		domain: "chainless.finance",
 		screen: "chainless",
 		appIconSrc: "/projects/work/chainless-icon.jpg",
+		statusBarStyle: "dark",
 	},
 	{
 		kind: "browser",
@@ -48,5 +54,15 @@ export const workProjects: WorkProject[] = [
 		domain: "redeplanejamento.pmf.sc.gov.br",
 		screen: "rede-de-planejamento",
 		glyphSrc: "/projects/work/rede-de-planejamento-icon.svg",
+	},
+	{
+		kind: "browser",
+		name: "Railway CLI",
+		description:
+			"My own idea. I posted screenshots, Railway's team noticed and paid me to ship it: browse, edit and transfer volume files from the CLI. Featured in their changelog.",
+		url: "https://railway.com/changelog/2026-05-29-cli-volumes",
+		domain: "railway.com",
+		screen: "railway-changelog",
+		glyphSrc: "/projects/work/railway-icon.svg",
 	},
 ];

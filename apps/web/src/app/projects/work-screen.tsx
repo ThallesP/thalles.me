@@ -7,22 +7,25 @@ import type { WorkProject } from "@/content/projects-work";
 
 import { ScaledScreen } from "./scaled-screen";
 
-type ScreenEntry = {
-	Screen: React.ComponentType;
-	designWidthPx: number;
-	surfaceClassName: string;
-};
+type ScreenEntry =
+	| { kind: "phone"; Screen: React.ComponentType }
+	| {
+			kind: "browser";
+			Screen: React.ComponentType;
+			designWidthPx: number;
+			surfaceClassName: string;
+	  };
 
 const screens: Record<WorkProject["screen"], ScreenEntry> = {
 	chainless: {
+		kind: "phone",
 		Screen: dynamic(
 			() => import("./chainless-screen").then((mod) => mod.ChainlessScreen),
 			{ ssr: false },
 		),
-		designWidthPx: 390,
-		surfaceClassName: "bg-[#fcc934]",
 	},
 	"notus-dashboard": {
+		kind: "browser",
 		Screen: dynamic(
 			() =>
 				import("./notus-dashboard-screen").then(
@@ -31,9 +34,10 @@ const screens: Record<WorkProject["screen"], ScreenEntry> = {
 			{ ssr: false },
 		),
 		designWidthPx: 1280,
-		surfaceClassName: "bg-[#0a0a0a]",
+		surfaceClassName: "bg-[#09090b]",
 	},
 	"rede-de-planejamento": {
+		kind: "browser",
 		Screen: dynamic(
 			() =>
 				import("./rede-de-planejamento-screen").then(
@@ -42,7 +46,19 @@ const screens: Record<WorkProject["screen"], ScreenEntry> = {
 			{ ssr: false },
 		),
 		designWidthPx: 1280,
-		surfaceClassName: "bg-[#0b1238]",
+		surfaceClassName: "bg-[#00092a]",
+	},
+	"railway-changelog": {
+		kind: "browser",
+		Screen: dynamic(
+			() =>
+				import("./railway-changelog-screen").then(
+					(mod) => mod.RailwayChangelogScreen,
+				),
+			{ ssr: false },
+		),
+		designWidthPx: 1280,
+		surfaceClassName: "bg-[#13111c]",
 	},
 };
 
@@ -51,7 +67,10 @@ export type WorkScreenProps = {
 };
 
 export function WorkScreen({ screen }: WorkScreenProps) {
-	const { Screen, designWidthPx, surfaceClassName } = screens[screen];
+	const entry = screens[screen];
+	if (entry.kind === "phone") return <entry.Screen />;
+
+	const { Screen, designWidthPx, surfaceClassName } = entry;
 
 	return (
 		<div className={cn("min-h-full", surfaceClassName)}>

@@ -24,7 +24,6 @@ type TopAlbumsResponse = {
 
 export async function getTopAlbums() {
 	"use cache";
-	cacheLife("hours");
 
 	const search = new URLSearchParams({
 		method: "user.gettopalbums",
@@ -34,11 +33,15 @@ export async function getTopAlbums() {
 		period: "1month",
 		limit: "50",
 	});
-	const response = await fetch(`https://ws.audioscrobbler.com/2.0/?${search}`);
-	if (!response.ok)
-		throw new Error(
-			`Last.fm top albums request failed with ${response.status}`,
-		);
+	const response = await fetch(
+		`https://ws.audioscrobbler.com/2.0/?${search}`,
+	).catch(() => null);
+	if (!response?.ok) {
+		cacheLife("minutes");
+		return [];
+	}
+
+	cacheLife("hours");
 
 	const { topalbums }: TopAlbumsResponse = await response.json();
 
