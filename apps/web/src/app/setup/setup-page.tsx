@@ -1,10 +1,12 @@
 import { Suspense } from "react";
 import { PageColumn } from "@/components/page/page-column";
 import { PageHeader } from "@/components/page/page-header";
+import { Section } from "@/components/section/section";
 import { SiteFooter } from "@/components/site-footer/site-footer";
 
-import { HomeLabSections } from "./home-lab-sections";
-import { LiveHomeLabSections } from "./live-home-lab-sections";
+import { BoxSpecs } from "./box-specs";
+import { CodeFlowDiagram } from "./code-flow-diagram";
+import { LiveCodeFlowDiagram } from "./live-code-flow-diagram";
 
 export function SetupPage() {
 	return (
@@ -31,9 +33,14 @@ export function SetupPage() {
 					. All my dev work runs on a Linux VM inside my Unraid home lab.
 				</p>
 			</section>
-			<Suspense fallback={<HomeLabSections snapshot={null} nowMs={0} />}>
-				<LiveHomeLabSections />
-			</Suspense>
+			<Section title="Where my code actually runs">
+				<Suspense fallback={<CodeFlowDiagram snapshot={null} nowMs={0} />}>
+					<LiveCodeFlowDiagram />
+				</Suspense>
+			</Section>
+			<Section title="Inside the box">
+				<BoxSpecs />
+			</Section>
 			<SiteFooter sources={"Server stats from my home lab."} />
 		</PageColumn>
 	);
