@@ -1,5 +1,4 @@
 # syntax=docker/dockerfile:1
-# Build context: the committed tree (scripts/deploy.sh pipes `git archive HEAD` in).
 FROM node:24-slim AS base
 COPY --from=oven/bun:1.4 /usr/local/bin/bun /usr/local/bin/bun
 ENV TURBO_TELEMETRY_DISABLED=1 NEXT_TELEMETRY_DISABLED=1
