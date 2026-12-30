@@ -1,10 +1,4 @@
-import {
-	KeyRound,
-	type LucideIcon,
-	Sailboat,
-	ScreenShare,
-	Webhook,
-} from "lucide-react";
+import { KeyRound, type LucideIcon, ScreenShare, Webhook } from "lucide-react";
 
 export type BuildingProject = {
 	repo: string;
@@ -14,12 +8,6 @@ export type BuildingProject = {
 };
 
 export const buildingProjects: BuildingProject[] = [
-	{
-		repo: "keel",
-		name: "keel",
-		description: "Self-hosted deploy platform, multi-server by default.",
-		icon: Sailboat,
-	},
 	{
 		repo: "nestjs-better-auth",
 		name: "nestjs-better-auth",

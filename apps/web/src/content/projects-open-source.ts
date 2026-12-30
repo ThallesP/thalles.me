@@ -15,13 +15,6 @@ export const openSourceProjects: OpenSourceProject[] = [
 		note: "About 64,000 npm downloads a week",
 	},
 	{
-		repoName: "keel",
-		title: "keel",
-		description:
-			"Self-hosted, canvas-first deploy platform. Multi-server by default.",
-		iconSrc: "/projects/repos/keel.svg",
-	},
-	{
 		repoName: "typedhook",
 		title: "typedhook",
 		description: "Webhooks done the right way, effortlessly.",
